@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reworld Media (ALREW) — Analyse 21/04/2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#04060f;--surface:#080c18;--surface2:#0d1226;--border:#131a30;
+    --heading:#eef0ff;--text:#b8bde0;--sub:#6872a8;
+    --green:#34d399;--red:#f87171;--yellow:#fbbf24;--orange:#fb923c;
+    --blue:#38bdf8;--purple:#c084fc;--indigo:#818cf8;
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:'Exo 2',sans-serif;font-size:15px;line-height:1.65}
+  .wrap{max-width:980px;margin:0 auto;padding:0 20px 60px}
+
+  .hero{position:relative;padding:52px 36px 44px;border-bottom:1px solid var(--border);overflow:hidden}
+  .hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 80% 40%,rgba(251,146,60,0.08) 0%,transparent 70%);pointer-events:none}
+  .badge{display:inline-flex;align-items:center;gap:8px;background:rgba(251,146,60,0.10);border:1px solid rgba(251,146,60,0.3);border-radius:20px;padding:4px 16px;font-size:11.5px;font-weight:700;letter-spacing:.06em;color:var(--orange);text-transform:uppercase;margin-bottom:18px}
+  h1{font-size:2.8rem;font-weight:700;color:var(--heading);letter-spacing:-.02em;line-height:1.1;margin-bottom:4px}
+  h1 span{color:var(--orange)}
+  .hero-ct{font-size:13px;color:var(--sub);margin-bottom:14px;padding:6px 0;border-bottom:1px solid var(--border)}
+  .hero-ct strong{color:var(--text)}
+  .tagline{font-size:1.05rem;color:var(--sub);font-style:italic;margin-bottom:22px;max-width:700px}
+  .course-line{font-family:'JetBrains Mono',monospace;font-size:1.6rem;font-weight:700;color:var(--heading);display:flex;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+  .upb{font-size:1rem;padding:4px 12px;border-radius:8px;background:rgba(52,211,153,0.12);color:var(--green);border:1px solid rgba(52,211,153,0.22)}
+  .hmeta{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:12.5px;color:var(--sub)}
+  .hmeta strong{color:var(--text)}
+  .npc{font-size:11px;color:#4a5080;font-style:italic;margin-top:14px;padding-top:12px;border-top:1px solid var(--border)}
+
+  /* DÉCOTE BOX */
+  .decote-box{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+  .dk{border-radius:10px;padding:14px 16px;border:1px solid;text-align:center}
+  .dk.fire{background:rgba(52,211,153,0.07);border-color:rgba(52,211,153,0.25)}
+  .dk.warn{background:rgba(248,113,113,0.07);border-color:rgba(248,113,113,0.25)}
+  .dk.blue{background:rgba(56,189,248,0.07);border-color:rgba(56,189,248,0.25)}
+  .dk.indigo{background:rgba(129,140,248,0.07);border-color:rgba(129,140,248,0.25)}
+  .dk .dl{font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;margin-bottom:5px}
+  .dk.fire .dl{color:var(--green)}.dk.warn .dl{color:var(--red)}.dk.blue .dl{color:var(--blue)}.dk.indigo .dl{color:var(--indigo)}
+  .dk .dv{font-family:'JetBrains Mono',monospace;font-size:1.1rem;font-weight:700}
+  .dk.fire .dv{color:var(--green)}.dk.warn .dv{color:var(--red)}.dk.blue .dv{color:var(--blue)}.dk.indigo .dv{color:var(--indigo)}
+  .dk .ds{font-size:11px;margin-top:4px;color:var(--sub)}
+
+  section{margin-top:42px}
+  .stitle{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--orange);margin-bottom:16px;display:flex;align-items:center;gap:10px}
+  .stitle::after{content:'';flex:1;height:1px;background:var(--border)}
+
+  .alert{display:flex;gap:12px;padding:14px 18px;border-radius:10px;margin-bottom:10px;border-left:3px solid;font-size:14px}
+  .alert .ico{font-size:1rem;flex-shrink:0;margin-top:1px}
+  .alert strong{display:block;font-size:12.5px;font-weight:700;margin-bottom:3px}
+  .ag{background:rgba(52,211,153,0.07);border-color:var(--green);color:#a7f3d0}.ag strong{color:var(--green)}
+  .aw{background:rgba(251,191,36,0.07);border-color:var(--yellow);color:#fde68a}.aw strong{color:var(--yellow)}
+  .ar{background:rgba(248,113,113,0.07);border-color:var(--red);color:#fecaca}.ar strong{color:var(--red)}
+  .ab{background:rgba(56,189,248,0.07);border-color:var(--blue);color:#bae6fd}.ab strong{color:var(--blue)}
+  .ao{background:rgba(251,146,60,0.07);border-color:var(--orange);color:#fed7aa}.ao strong{color:var(--orange)}
+
+  .kg{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px}
+  .kpi{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px 14px 14px}
+  .kl{font-size:10.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--sub);margin-bottom:6px}
+  .kv{font-family:'JetBrains Mono',monospace;font-size:1.2rem;font-weight:700;color:var(--heading);line-height:1}
+  .kd{font-size:11px;margin-top:5px}
+  .ku{color:var(--green)}.kdn{color:var(--red)}.kn{color:var(--sub)}.kw{color:var(--yellow)}.ki{color:var(--indigo)}.ko{color:var(--orange)}
+  .ks{font-size:11px;color:var(--sub);margin-top:3px}
+
+  /* RÉSULTATS BOX */
+  .res-box{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px;margin-top:14px;position:relative;overflow:hidden}
+  .res-box::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--orange),var(--green))}
+  .res-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
+  .rg-card{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:18px}
+  .rg-card h3{font-size:.9rem;font-weight:700;margin-bottom:10px}
+  .rg-card.btob h3{color:var(--green)}
+  .rg-card.btoc h3{color:var(--orange)}
+  .rg-card ul{list-style:none;display:flex;flex-direction:column;gap:6px}
+  .rg-card ul li{font-size:13px;color:#6872a8;padding-left:14px;position:relative}
+  .rg-card ul li::before{content:'›';position:absolute;left:0;font-weight:700}
+  .rg-card.btob ul li::before{color:var(--green)}
+  .rg-card.btoc ul li::before{color:var(--orange)}
+
+  /* VALORISATION */
+  .val-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+  .vk{background:var(--surface);border:2px solid rgba(52,211,153,0.35);border-radius:10px;padding:16px;text-align:center}
+  .vkl{font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--sub);margin-bottom:6px}
+  .vkv{font-family:'JetBrains Mono',monospace;font-size:1.3rem;font-weight:700;color:var(--green)}
+  .vks{font-size:11.5px;color:#6872a8;margin-top:4px}
+
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th{background:var(--surface2);color:var(--sub);font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:9px 14px;text-align:left;border-bottom:1px solid var(--border)}
+  td{padding:10px 14px;border-bottom:1px solid rgba(19,26,48,0.6);color:var(--text);vertical-align:middle}
+  tr:last-child td{border-bottom:none}
+  .dt{border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-top:12px}
+  .dt td{color:#6872a8;font-size:13.5px}
+
+  .fw{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:24px;margin-top:12px}
+  .fw h3{font-size:1rem;font-weight:700;color:var(--heading);margin-bottom:6px}
+  .fw p{font-size:13px;color:var(--sub);margin-bottom:16px}
+  .frow{display:grid;grid-template-columns:110px 1fr 90px;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid rgba(19,26,48,0.5)}
+  .frow:last-child{border-bottom:none}
+  .frow.cours{background:rgba(251,146,60,0.07);border-radius:7px;padding:9px 10px;margin:2px -10px;border:1px solid rgba(251,146,60,0.25)}
+  .frow.sup{background:rgba(52,211,153,0.04);border-radius:6px;padding:7px 10px;margin:1px -10px;border:1px solid rgba(52,211,153,0.18)}
+  .frow.res{background:rgba(56,189,248,0.04);border-radius:6px;padding:7px 10px;margin:1px -10px;border:1px solid rgba(56,189,248,0.18)}
+  .frow.ath{background:rgba(129,140,248,0.04);border-radius:6px;padding:7px 10px;margin:1px -10px;border:1px solid rgba(129,140,248,0.18)}
+  .flvl{font-family:'JetBrains Mono',monospace;font-size:11px;color:#6872a8;font-weight:600}
+  .frow.cours .flvl{color:var(--orange);font-weight:700}
+  .frow.sup .flvl{color:var(--green)}
+  .frow.res .flvl{color:var(--blue)}
+  .frow.ath .flvl{color:var(--indigo)}
+  .fbw{background:rgba(255,255,255,0.04);border-radius:4px;height:7px}
+  .fb{height:7px;border-radius:4px}
+  .frow.cours .fb{background:var(--orange)}
+  .frow.sup .fb{background:rgba(52,211,153,0.4)}
+  .frow.res .fb{background:rgba(56,189,248,0.4)}
+  .frow.ath .fb{background:rgba(129,140,248,0.3)}
+  .fb.n{background:rgba(129,140,248,0.15)}
+  .fp{font-family:'JetBrains Mono',monospace;font-size:12.5px;font-weight:700;color:var(--text);text-align:right}
+  .frow.cours .fp{color:var(--orange);font-size:.95rem}
+  .frow.sup .fp{color:var(--green)}
+  .frow.res .fp{color:var(--blue)}
+  .frow.ath .fp{color:var(--indigo)}
+  .fnote{margin-top:12px;font-size:12.5px;color:var(--sub);padding:11px 14px;background:rgba(251,146,60,0.05);border-radius:8px;border-left:3px solid rgba(251,146,60,0.35);line-height:1.6}
+
+  .pg{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:12px}
+  .pc{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:18px}
+  .pc h4{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;margin-bottom:4px}
+  .pct{color:var(--yellow)}.pmt{color:var(--orange)}.plt{color:var(--green)}
+  .pc .hor{font-size:10.5px;color:var(--sub);margin-bottom:12px}
+  .pc ul{list-style:none;display:flex;flex-direction:column;gap:7px}
+  .pc ul li{font-size:13px;color:#6872a8;padding-left:14px;position:relative}
+  .pc ul li::before{content:'›';position:absolute;left:0;font-weight:700;color:var(--orange)}
+
+  .verdict{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:28px;margin-top:12px;position:relative;overflow:hidden}
+  .verdict::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--orange),var(--green))}
+  .verdict h3{font-size:1rem;font-weight:700;color:var(--heading);margin-bottom:12px}
+  .verdict p{font-size:14px;color:#6872a8;line-height:1.75;margin-bottom:12px}
+  .conclu{background:rgba(251,191,36,0.07);border:1px solid rgba(251,191,36,0.2);border-radius:10px;padding:16px 20px;margin-top:18px;font-size:13.5px;color:#fde68a;line-height:1.7}
+  .conclu .clabel{color:var(--yellow);display:block;margin-bottom:8px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:700}
+  .conclu .cline{display:block;color:var(--heading);margin-bottom:6px;font-size:14px}
+  .sw{display:flex;align-items:center;gap:18px;margin-bottom:18px}
+  .sb{width:72px;height:72px;border-radius:50%;border:3px solid var(--orange);display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(251,146,60,0.08);flex-shrink:0}
+  .sb .sn{font-family:'JetBrains Mono',monospace;font-size:1.6rem;font-weight:700;color:var(--orange);line-height:1}
+  .sb .sl{font-size:9px;color:var(--sub);text-transform:uppercase;letter-spacing:.06em}
+  .sd{font-size:13.5px;color:var(--sub)}
+  .sd strong{color:var(--heading);display:block;font-size:1rem;margin-bottom:3px}
+
+  .tag{display:inline-block;padding:2px 9px;border-radius:20px;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+  .tg{background:rgba(52,211,153,0.12);color:var(--green)}
+  .ty{background:rgba(251,191,36,0.12);color:var(--yellow)}
+  .to{background:rgba(251,146,60,0.12);color:var(--orange)}
+  .tr{background:rgba(248,113,113,0.12);color:var(--red)}
+  .tb{background:rgba(56,189,248,0.12);color:var(--blue)}
+
+  footer{background:var(--surface);border-top:1px solid var(--border);margin-top:50px;padding:22px;font-size:11.5px;color:#4a5080;line-height:1.65}
+  @media(max-width:700px){
+    h1{font-size:2rem}
+    .kg,.decote-box,.val-grid{grid-template-columns:repeat(2,1fr)}
+    .pg,.res-grid{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- HERO -->
+<header class="hero">
+  <div class="badge">📰 Médias/AdTech · 80+ marques · Social +25% · GEO/IA · Décote massive sur actifs</div>
+  <h1>Reworld <span>Media</span></h1>
+  <p class="hero-ct">Analyse CT / MT / LT — <strong>21/04/2026 16h55</strong> · PRT Différé 15min · ⚠️ Note : le 31 avril n'existe pas — analyse datée du 21/04/2026</p>
+  <p class="tagline">Leader français des médias thématiques (Doctissimo, Marmiton, Science&Vie, Grazia, Auto Plus, Télé Star…). 80+ marques · 10 univers · 11 pays · Tradedoubler (180 000 affiliés). Modèle BtoB/BtoC en transition digitale. Résultats FY2025 solides. Décote de valorisation historique : P/B 0,46×</p>
+  <div class="course-line">
+    <span>1,920 €</span>
+    <span class="upb">▲ +2,78 %</span>
+    <span style="font-size:.85rem;color:var(--sub);font-family:'Exo 2',sans-serif;font-weight:400">ALREW · Euronext Growth Paris · PEA-PME · Cap ~105 M€</span>
+  </div>
+  <div class="hmeta">
+    <span>📅 <strong>21 avril 2026 — 16h55</strong></span>
+    <span>🏙️ <strong>Boulogne-Billancourt, France · 11 pays · 1 219 collaborateurs</strong></span>
+    <span>🔬 <strong>ISIN</strong> FR0010820274</span>
+    <span>💹 +67% sur 3 mois · +16% sur 5 jours (Yahoo) · −24% sur 1 an</span>
+  </div>
+
+  <!-- DÉCOTE VALORISATION -->
+  <div class="decote-box">
+    <div class="dk fire">
+      <div class="dl">💎 P/B (valeur comptable)</div>
+      <div class="dv">0,46×</div>
+      <div class="ds">Cap 105 M€ vs FP 251,5 M€</div>
+    </div>
+    <div class="dk fire">
+      <div class="dl">📊 EV/EBITDA</div>
+      <div class="dv">4,1×</div>
+      <div class="ds">Très bon marché secteur</div>
+    </div>
+    <div class="dk blue">
+      <div class="dl">📈 P/E</div>
+      <div class="dv">6,5×</div>
+      <div class="ds">RN 19,9 M€ FY2025</div>
+    </div>
+    <div class="dk indigo">
+      <div class="dl">🎯 Consensus analystes</div>
+      <div class="dv">5,47 €</div>
+      <div class="ds">+185% upside vs cours</div>
+    </div>
+  </div>
+
+  <p class="npc" style="margin-top:14px">⚠️ NPC — Analyse personnelle réalisée à titre informatif uniquement. Pas un conseil en investissement. DYOR avant toute décision. Cours différés PRT.</p>
+</header>
+
+<!-- ALERTES -->
+<section>
+  <div class="stitle">Alertes</div>
+
+  <div class="alert ag">
+    <span class="ico">💎</span>
+    <div><strong>Décote de valorisation historique — P/B 0,46× · Cap 105 M€ pour 251,5 M€ de fonds propres</strong>
+    Reworld Media se négocie à moins de la moitié de sa valeur comptable. Les fonds propres consolidés s'élèvent à 251,5 M€ au 31/12/2025 alors que la capitalisation boursière n'est que d'environ 105 M€. En d'autres termes, le marché valorise le groupe à −54% de ses actifs nets. EV/EBITDA à 4,1× est dans le bas absolu de la fourchette pour un groupe média générant 55 M€ d'EBITDA annuel avec une trajectoire de désendettement rapide.</div>
+  </div>
+
+  <div class="alert ag">
+    <span class="ico">📊</span>
+    <div><strong>FY2025 : CA 529,3 M€ stable · EBITDA +3% à 55,4 M€ · FCF 58 M€ · Désendettement fort</strong>
+    Résultats annuels 2025 publiés le 25/03/2026 — performance solide. BtoB en croissance (+2,4%), segment social +25% (37 M€ annuels), pôle BtoB = 70% de l'EBITDA. FCF exploitation de 58 M€ dépasse l'EBITDA (55,4 M€). Dette nette réduite à 81 M€ (vs 101,7 M€ en 2024) → ratio 1,5× EBITDA vs 1,9× un an avant. Trésorerie montée à 96,8 M€ (+10 M€).</div>
+  </div>
+
+  <div class="alert ag">
+    <span class="ico">🤖</span>
+    <div><strong>Stratégie GEO (Generative Engine Optimization) et agents conversationnels — Relais de croissance IA</strong>
+    Reworld Media est le 1er groupe média français à industrialiser sa présence dans les agents conversationnels (ChatGPT, Gemini, Perplexity, Claude). Ses 80+ marques éditoriales thématiques constituent un avantage de contenu unique pour le référencement dans les LLMs. Parmi les 50 médias les plus cités dans ChatGPT en France (Brand Radar, fév. 2026). Segment Social : +25% sur l'année, 88 millions d'abonnés, 3,5 milliards de vues mensuelles.</div>
+  </div>
+
+  <div class="alert ag">
+    <span class="ico">📉</span>
+    <div><strong>Désendettement rapide et solide — Dette nette 2026e estimée à 57,5 M€ · Ratio vers 1,0× EBITDA</strong>
+    Euroland Corporate estime la dette nette 2026e à 57,5 M€ (vs 81 M€ fin 2025) grâce à la forte génération de cash (FCF 58 M€ en 2025). Si l'EBITDA 2026e est de 56,6 M€ comme prévu, le ratio dette nette/EBITDA tomberait à ~1,0× fin 2026 — un niveau très sain pour un groupe média de cette taille. Ce désendettement rapide est le moteur principal de la revalorisation potentielle.</div>
+  </div>
+
+  <div class="alert aw">
+    <span class="ico">⚠️</span>
+    <div><strong>BtoC en déclin structurel · RN pénalisé par provision exceptionnelle Bagneux · Sentiment négatif durable</strong>
+    Le pôle BtoC (print principalement) recule : CA −5,7%, EBITDA −11,3%. Le résultat net 2025 de 19,9 M€ est pénalisé par une provision exceptionnelle de −15,5 M€ liée au bail de Bagneux (locaux sous-utilisés, echéance 2030). Sans cette provision, le RN serait d'environ 35 M€ — cohérent avec les fondamentaux. Le sentiment négatif du marché sur les groupes médias traditionnels pèse structurellement sur la valorisation malgré la transformation réussie vers le digital.</div>
+  </div>
+
+  <div class="alert ar">
+    <span class="ico">🔴</span>
+    <div><strong>Faible liquidité Euronext Growth · Small cap · Catalyseurs manquants CT pour revalorisation</strong>
+    Malgré des fondamentaux très solides (P/B 0,46×, EV/EBITDA 4,1×), le titre stagne depuis des mois sans catalyseur identifié à court terme pour déclencher une revalorisation. Pas d'annonce d'acquisition, pas de dividende exceptionnel, pas de rachat d'actions annoncé. La faible liquidité d'Euronext Growth amplifie les mouvements dans les deux sens. Le marché semble "oublier" ce dossier malgré ses qualités fondamentales.</div>
+  </div>
+</section>
+
+<!-- KPI -->
+<section>
+  <div class="stitle">KPIs Clés — Sources Vérifiées 21/04/2026</div>
+  <div class="kg">
+    <div class="kpi"><div class="kl">Cours</div><div class="kv">1,920 €</div><div class="kd ku">▲ +2,78%</div><div class="ks">PRT diff. 15min · 16h38</div></div>
+    <div class="kpi"><div class="kl">Fib 61,8% (GT Ratio)</div><div class="kv">2,229 €</div><div class="kd kdn">Cours en dessous</div><div class="ks">Résistance MT</div></div>
+    <div class="kpi"><div class="kl">Fib 50% (résistance)</div><div class="kv">2,542 €</div><div class="kd ki">Cible MT</div><div class="ks">Lu sur PRT</div></div>
+    <div class="kpi"><div class="kl">CA FY2025</div><div class="kv">529,3 M€</div><div class="kd kdn">▼ −1%</div><div class="ks">25/03/2026</div></div>
+    <div class="kpi"><div class="kl">EBITDA FY2025</div><div class="kv">55,4 M€</div><div class="kd ku">▲ +3%</div><div class="ks">Marge 10,5%</div></div>
+    <div class="kpi"><div class="kl">FCF exploitation</div><div class="kv">58,0 M€</div><div class="kd ku">▲ > EBITDA</div><div class="ks">vs 52,3 M€ en 2024</div></div>
+    <div class="kpi"><div class="kl">Dette nette</div><div class="kv">81,0 M€</div><div class="kd ku">▼ de 101,7 M€</div><div class="ks">= 1,5× EBITDA</div></div>
+    <div class="kpi"><div class="kl">Fonds propres</div><div class="kv">251,5 M€</div><div class="kd ku">vs Cap 105 M€ !</div><div class="ks">P/B = 0,46×</div></div>
+    <div class="kpi"><div class="kl">Trésorerie</div><div class="kv">96,8 M€</div><div class="kd ku">▲ +10 M€</div><div class="ks">31/12/2025</div></div>
+    <div class="kpi"><div class="kl">RN FY2025</div><div class="kv">19,9 M€</div><div class="kd kdn">−20,6%</div><div class="ks">Prov. except. −15,5 M€</div></div>
+    <div class="kpi"><div class="kl">Social BtoB</div><div class="kv">+25%</div><div class="kd ku">37 M€ CA annuel</div><div class="ks">Moteur de croissance</div></div>
+    <div class="kpi"><div class="kl">Consensus analysts.</div><div class="kv">5,47 €</div><div class="kd ku">+185% upside</div><div class="ks">Boursorama · Achat</div></div>
+  </div>
+</section>
+
+<!-- RÉSULTATS FY2025 -->
+<section>
+  <div class="stitle">Résultats FY2025 — Publiés le 25/03/2026</div>
+  <div class="res-box">
+    <h3 style="color:var(--orange);font-size:1.1rem;margin-bottom:6px">📊 FY2025 — Performance solide et accélération digitale · BtoB moteur · Désendettement fort</h3>
+    <p style="color:#fed7aa;font-size:13.5px;margin-bottom:4px">CA 529,3 M€ · EBITDA 55,4 M€ (+3%) · FCF 58 M€ · Dette nette −20,7 M€ vs 2024 · Tréso 96,8 M€ · FP 251,5 M€</p>
+    <div class="res-grid">
+      <div class="rg-card btob">
+        <h3>✅ Pôle BtoB — Moteur de croissance · 60% du CA · 70% de l'EBITDA</h3>
+        <ul>
+          <li>CA : 316,0 M€ (+2,4%)</li>
+          <li>EBITDA : 38,8 M€ (+10,7%) · marge 12,3%</li>
+          <li>Digital : 85% du CA BtoB (+4,7%)</li>
+          <li>Social : <strong>+25%</strong> → 37 M€ annuels</li>
+          <li>Tradedoubler : 180 000 affiliés dans le monde</li>
+          <li>Metapic : 100 000 influenceurs en Europe</li>
+          <li>GEO/IA : déjà parmi les 50 médias les + cités ChatGPT</li>
+        </ul>
+      </div>
+      <div class="rg-card btoc">
+        <h3>⚠️ Pôle BtoC — Résilient mais sous pression · 40% du CA</h3>
+        <ul>
+          <li>CA : 213,3 M€ (−5,7%)</li>
+          <li>EBITDA : 16,6 M€ (−11,3%) · marge 7,8%</li>
+          <li>Abonnements : 47% du CA BtoC (+1 pt)</li>
+          <li>1,4 million d'abonnés payants en France</li>
+          <li>Déclin print structurel mais contrôlé</li>
+          <li>Diversification hors-séries, collections, mooks</li>
+          <li>Provision Bagneux −15,5 M€ ← exceptionnelle</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALORISATION COMPARÉE -->
+<section>
+  <div class="stitle">Valorisation — Décote Historique Documentée</div>
+  <div class="val-grid">
+    <div class="vk">
+      <div class="vkl">P/B ratio</div>
+      <div class="vkv">0,46×</div>
+      <div class="vks">Cap 105 M€ vs FP 251,5 M€</div>
+    </div>
+    <div class="vk">
+      <div class="vkl">EV/EBITDA</div>
+      <div class="vkv">4,1×</div>
+      <div class="vks">EV 185 M€ / EBITDA 55,4 M€</div>
+    </div>
+    <div class="vk">
+      <div class="vkl">EV/CA</div>
+      <div class="vkv">0,35×</div>
+      <div class="vks">Bas absolu secteur</div>
+    </div>
+    <div class="vk">
+      <div class="vkl">P/E</div>
+      <div class="vkv">6,5×</div>
+      <div class="vks">RN 19,9 M€ (norm. ~35 M€)</div>
+    </div>
+  </div>
+
+  <div style="background:rgba(52,211,153,0.06);border:1px solid rgba(52,211,153,0.2);border-radius:10px;padding:16px 20px;margin-top:14px;font-size:13.5px;color:#a7f3d0;line-height:1.65">
+    <strong style="color:var(--green)">📌 Lecture de la décote :</strong> Un EV/EBITDA à 4,1× pour un groupe générant 58 M€ de FCF, se désendettant à raison de ~20 M€/an et disposant de 80+ marques médias reconnus est structurellement sous-évalué. Les comparables européens du secteur médias (M6, TF1, Lagardère) se négocient entre 6× et 10× l'EBITDA. Reworld se traite à 4,1× — soit une décote de 35 à 60% vs ses pairs. Le P/B à 0,46× signifie que le marché "détruit" 54 centimes de valeur nette pour chaque euro investi. Ce type de décote est en général temporaire ou révèle un risque structurel — ici, le risque est le déclin print + dette, mais les deux s'améliorent.
+  </div>
+</section>
+
+<!-- FIBONACCI -->
+<section>
+  <div class="stitle">Analyse Technique — Fibonacci (1S · PRT)</div>
+  <div class="fw">
+    <h3>Fibonacci 1S PRT — Sommet : 3,87 € (0%) → Plancher : 1,214 € (100%)</h3>
+    <p>Cours à 1,920 € entre le 61,8% (2,229 €) et le 100% (1,214 €) — c'est-à-dire dans la zone basse absolue du retracement, à peine au-dessus du plancher historique. La structure technique confirme la sous-valorisation mais aussi la tendance baissière de fond depuis 2024.</p>
+
+    <div style="display:flex;justify-content:space-between;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--sub);padding:0 0 8px;border-bottom:1px solid var(--border);margin-bottom:6px">
+      <span>Niveau</span><span>Barre</span><span>Prix</span>
+    </div>
+
+    <div class="frow ath"><div class="flvl">0% — Sommet</div><div class="fbw"><div class="fb" style="width:100%;background:rgba(129,140,248,0.3)"></div></div><div class="fp">3,870 €</div></div>
+    <div class="frow res"><div class="flvl">23,6%</div><div class="fbw"><div class="fb" style="width:100%;background:rgba(56,189,248,0.25)"></div></div><div class="fp">3,243 € ← résistance LT</div></div>
+    <div class="frow res"><div class="flvl">38,2%</div><div class="fbw"><div class="fb" style="width:100%;background:rgba(56,189,248,0.25)"></div></div><div class="fp">2,855 €</div></div>
+    <div class="frow res"><div class="flvl">50%</div><div class="fbw"><div class="fb" style="width:100%;background:rgba(56,189,248,0.3)"></div></div><div class="fp">2,542 € ← cible MT</div></div>
+    <div class="frow res"><div class="flvl">61,8% — Golden Ratio</div><div class="fbw"><div class="fb" style="width:100%;background:rgba(56,189,248,0.4)"></div></div><div class="fp">2,229 € ← résistance CT</div></div>
+    <div class="frow cours"><div class="flvl">↑ Cours actuel</div><div class="fbw"><div class="fb" style="width:100%;background:var(--orange)"></div></div><div class="fp">1,920 € ←</div></div>
+    <div class="frow sup"><div class="flvl">Horizontal PRT</div><div class="fbw"><div class="fb" style="width:100%;background:rgba(52,211,153,0.3)"></div></div><div class="fp">1,862 € ← sup. immédiat</div></div>
+    <div class="frow sup"><div class="flvl">1,400 € (PRT)</div><div class="fbw"><div class="fb" style="width:100%;background:rgba(52,211,153,0.2)"></div></div><div class="fp">1,400 € ← sup. plancher</div></div>
+    <div class="frow"><div class="flvl">100% — Plancher</div><div class="fbw"><div class="fb n" style="width:100%"></div></div><div class="fp">1,214 €</div></div>
+
+    <div class="fnote">
+      <strong style="color:var(--orange)">Lecture technique 21/04 :</strong> Le cours à 1,920 € est dans la zone basse absolue du graphique. <strong>Support immédiat : 1,862 € (horizontal PRT)</strong>. <strong>Support plancher : 1,400 € (PRT)</strong>. La <strong>résistance CT est au Golden Ratio 61,8% à 2,229 €</strong> (+16% depuis le cours actuel) — sa cassure en clôture serait un signal technique haussier fort. Résistance MT : 2,542 € (50% Fib) puis 2,855 € (38,2%). L'horizontal rouge tiretée vers 2,75-2,80 € (visible sur le graphique PRT) constitue une résistance significative de moyen terme. Le canal ascendant visible en bas à droite du graphique est encourageant mais encore fragile.
+    </div>
+  </div>
+</section>
+
+<!-- CONSENSUS -->
+<section>
+  <div class="stitle">Couverture Analystes — Au 21/04/2026</div>
+  <div class="dt">
+    <table>
+      <thead><tr><th>Analyste</th><th>Recommandation</th><th>Objectif</th><th>Upside</th><th>Commentaire</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong style="color:var(--heading)">Euroland Corporate</strong></td>
+          <td><span class="tag tg">Achat</span></td>
+          <td style="font-family:'JetBrains Mono',mono;color:var(--green)">5,60 €</td>
+          <td style="color:var(--green);font-weight:700">+192%</td>
+          <td style="color:#6872a8">Post résultats FY2025 · EBITDA 2026e 56,6 M€</td>
+        </tr>
+        <tr>
+          <td><strong style="color:var(--heading)">Consensus Boursorama</strong></td>
+          <td><span class="tag tg">Achat</span></td>
+          <td style="font-family:'JetBrains Mono',mono;color:var(--green)">5,47 €</td>
+          <td style="color:var(--green);font-weight:700">+185%</td>
+          <td style="color:#6872a8">Prévision +50% affiché Boursorama</td>
+        </tr>
+        <tr>
+          <td><strong style="color:var(--heading)">Yahoo Finance consensus</strong></td>
+          <td><span class="tag tg">Achat Fort</span></td>
+          <td style="font-family:'JetBrains Mono',mono;color:var(--green)">5,40 €</td>
+          <td style="color:var(--green);font-weight:700">+181%</td>
+          <td style="color:#6872a8">Max 6,60 € · min 4,20 €</td>
+        </tr>
+        <tr>
+          <td><strong style="color:var(--heading)">Un broker (Fortuneo)</strong></td>
+          <td><span class="tag tg">Achat</span></td>
+          <td style="font-family:'JetBrains Mono',mono;color:var(--green)">6,60 €</td>
+          <td style="color:var(--green);font-weight:700">+244%</td>
+          <td style="color:#6872a8">Objectif le plus élevé</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div style="background:rgba(251,191,36,0.06);border:1px solid rgba(251,191,36,0.2);border-radius:10px;padding:14px 18px;margin-top:12px;font-size:13px;color:#fde68a;line-height:1.65">
+    ⚠️ L'ensemble des analystes qui couvrent le titre sont à Achat avec des objectifs entre 4,20 € et 6,60 €. <strong>Tous les objectifs sont entre 2× et 3× le cours actuel</strong>. Cette convergence est exceptionnelle — elle reflète la décote fondamentale évidente. Le problème n'est pas la qualité du dossier mais l'absence de catalyseur à court terme pour fermer l'écart de valorisation.
+  </div>
+</section>
+
+<!-- PERSPECTIVES -->
+<section>
+  <div class="stitle">Perspectives Court / Moyen / Long Terme</div>
+  <div class="pg">
+    <div class="pc">
+      <h4 class="pct">Court Terme</h4>
+      <div class="hor">Horizon 1–8 semaines</div>
+      <ul>
+        <li>Résistance CT : 2,229 € (61,8% Fib)</li>
+        <li>Support : 1,862 € (horizontal PRT)</li>
+        <li>Manque de catalyseur CT identifié</li>
+        <li>CA T1 2026 à venir (historiquement mi-mai)</li>
+        <li>Conférence TP ICAP Midcap 6-7 mai</li>
+        <li>Rebond technique +2,78% séance en cours</li>
+      </ul>
+    </div>
+    <div class="pc">
+      <h4 class="pmt">Moyen Terme</h4>
+      <div class="hor">Horizon 3–9 mois</div>
+      <ul>
+        <li>Cible MT : 2,542 € (50% Fib) · +32%</li>
+        <li>S2 2025 : +0,6% → tendance S1 2026 ?</li>
+        <li>Social +25% annualisé = accélérateur</li>
+        <li>GEO : premiers contrats annonceurs</li>
+        <li>Désendettement : dette nette vers 57 M€ fin 2026</li>
+        <li>Portzamparc 24-25 juin · visibilité renforcée</li>
+      </ul>
+    </div>
+    <div class="pc">
+      <h4 class="plt">Long Terme</h4>
+      <div class="hor">Horizon 1–3 ans</div>
+      <ul>
+        <li>Fermeture décote : objectif consensus 5,40-6,60 €</li>
+        <li>GEO/LLMs : positionnement précurseur unique</li>
+        <li>Tradedoubler : levier tech + IA</li>
+        <li>Désendettement → capacité rachat actions / dividende</li>
+        <li>Fib 38,2% = 2,855 € puis 23,6% = 3,243 €</li>
+        <li>⚠️ Risque structurel print + marché pub digital</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- VERDICT -->
+<section>
+  <div class="stitle">Mon Avis Personnel</div>
+  <div class="verdict">
+
+    <div class="sw">
+      <div class="sb">
+        <div class="sn">7</div>
+        <div class="sl">/10</div>
+      </div>
+      <div class="sd">
+        <strong>Cas classique de valeur profondément décotée — Fondamentaux solides, désendettement rapide, stratégie IA pertinente · Manque le catalyseur qui fera fermer l'écart</strong>
+      </div>
+    </div>
+
+    <h3>Pourquoi le dossier est fondamentalement solide :</h3>
+    <p>Reworld Media est l'un des cas de décote les plus flagrants de la cote française. Un groupe qui génère 58 M€ de FCF annuel, se désendette de 20 M€/an, dispose de 96,8 M€ de trésorerie, a 251,5 M€ de fonds propres et 80+ marques médias iconiques — et se négocie à 105 M€ de capitalisation. C'est mathématiquement peu cohérent. La transformation digitale est bien engagée : le BtoB représente désormais 70% de l'EBITDA, le segment Social croit à +25%, et Reworld est l'un des premiers groupes médias français à avoir une stratégie GEO documentée pour le référencement dans les agents conversationnels (ChatGPT, Claude, Gemini, Perplexity). Dans un monde où les marques cherchent à être citées dans les réponses IA, 80+ marques thématiques avec des audiences loyales dans 10 univers culturels sont un actif rare et défensif. Le désendettement rapide laisse anticiper une capacité à créer de la valeur actionnariale (dividende, rachat d'actions) à horizon 2026-2027.</p>
+
+    <h3 style="margin-top:14px">Pourquoi le titre stagne malgré tout :</h3>
+    <p>La décote persistante s'explique par plusieurs facteurs. D'abord, le sentiment négatif structurel sur les groupes médias traditionnels — les investisseurs "institutionnels" évitent le secteur par principe. Ensuite, le pôle BtoC imprime toujours et perd régulièrement des revenus (−5,7% en 2025), ce qui inquiète malgré la résilience des abonnements. La provision Bagneux (bail coûteux jusqu'en 2030) rappelle aux investisseurs les coûts fixes élevés. Enfin, la faible liquidité d'Euronext Growth ne permet pas aux institutionnels d'entrer facilement. Pour fermer la décote, il faudrait soit un catalyseur fort (rachat, dividende exceptionnel, OPA…), soit une amélioration nette des résultats BtoC, soit simplement que la patience des investisseurs value soit récompensée.</p>
+
+    <div class="conclu">
+      <span class="clabel">⚡ Niveaux Techniques & Catalyseurs</span>
+      <span class="cline">SUPPORTS : 1,862 € (horizontal PRT) · 1,400 € (plancher PRT) · 1,214 € (100% Fib)</span>
+      <span class="cline">RÉSISTANCES : 2,229 € (61,8% Golden Ratio · +16%) · 2,542 € (50% Fib · +32%) · 2,855 € (38,2% Fib · +49%)</span>
+      <span style="color:#fde68a">
+        📅 <strong style="color:var(--yellow)">CA T1 2026</strong> → mi-mai (historique) · Tendance S2 2025 (+0,6%) à confirmer<br>
+        📅 <strong style="color:var(--yellow)">Conférence TP ICAP Midcap</strong> 6-7 mai 2026 · Portzamparc 24-25 juin 2026<br>
+        🎯 Objectif CT : 2,229 € (61,8% Fib = +16%) après franchissement en clôture<br>
+        🎯 Objectif MT : 2,542 € (50% Fib = +32%) · 2026e dette nette 57,5 M€ · FCF ~58 M€<br>
+        🎯 Objectif LT consensus : 5,47 € (+185%) · bull case 6,60 € (+244%)<br>
+        ⚠️ Valeur de fonds, pas de momentum — patience requise · Catalyseur manquant CT
+      </span>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  <div style="max-width:980px;margin:0 auto;padding:0 20px">
+    <strong style="color:#6872a8;font-size:12px">Sources documentées et vérifiées :</strong><br>
+    Graphique ProRealTime 1S ALREW (21/04/2026 16:38, diff. 15min) · Pages Boursorama + Yahoo Finance ALREW · Résultats FY2025 Reworld Media (25/03/2026, actusnews.com) : CA 529,3 M€ −1%, EBITDA 55,4 M€ +3% (marge 10,5%), FCF exploitation 58 M€, RN 19,9 M€ (prov. except. Bagneux −15,5 M€), tréso 96,8 M€ (+10 M€), dette nette 81 M€ (vs 101,7 M€) = 1,5× EBITDA, FP 251,5 M€ · BtoB 316 M€ +2,4% / EBITDA 38,8 M€ +10,7% / digital 85% / social +25% (37 M€) / 70% de l'EBITDA · BtoC 213,3 M€ −5,7% / 1,4 M abonnés payants FR / abonnements 47% CA · 88 M abonnés sociaux / 3,5 Mds vues mensuelles (The Media Leader, mars 2026) · Euroland Corporate post-résultats : Achat 5,6 €, EBITDA 2026e 56,6 M€, dette nette 2026e 57,5 M€ (boursedirect.fr) · Consensus Yahoo Finance : Achat Fort, obj. moy. 5,40 €, max 6,60 €, min 4,20 € (4/17/2026) · P/B 0,46×, EV/EBITDA 4,09×, P/E 6,54×, EV/CA 0,35× (Yahoo Finance) · Rapport financier annuel 2025 mis à disposition 1/04/2026 (AMF) · GEO : parmi 50 médias + cités ChatGPT (Brand Radar, fév. 2026) · ISO 13485? Non. 80+ marques médias, 11 pays, 1 219 collaborateurs · Conférences : TP ICAP 6-7 mai, Portzamparc 24-25 juin 2026 · Cap ~105 M€ · ⚠️ Note : le 31 avril n'existe pas — analyse datée 21/04/2026
+    <br><br>
+    <span style="color:#3a4060">Analyse réalisée le <strong style="color:#4a5080">21 avril 2026 à 16h55</strong> · NPC — Pas un conseil en investissement · DYOR · Valeur de fonds = patience requise · Performances passées ne préjugent pas des performances futures.</span>
+  </div>
+</footer>
+
+</body>
+</html>
